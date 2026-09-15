@@ -12,7 +12,7 @@ Pokemon Red/Blue 復古風格的`多人連線動作 RPG demo`，含`三章完整
 ## 快速開始 (Quick Start)
 
 ```bash
-./run.sh                      # 建目錄 + build + 啟動 (pm2 也用這支)
+npm run run:setup             # 建目錄與範例設定 (冪等, 不啟動)
 open http://localhost:8470    # 多開分頁或區網其他裝置連入即為多人
 ```
 

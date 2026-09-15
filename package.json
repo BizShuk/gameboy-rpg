@@ -9,6 +9,7 @@
     "test": "go test ./...",
     "build": "go build -o bin/gameboy-rpg ./cmd/gameboy-rpg",
     "clean": "rm -rf bin",
-    "run:setup": "./scripts/run.sh"
+    "run:setup": "./scripts/run.sh",
+    "run:serve": "./scripts/serve.sh"
   }
 }

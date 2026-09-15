@@ -1,10 +1,11 @@
 #!/usr/bin/env bash
-# run.sh — 建立 metadata 目錄後啟動 server (可重複執行)
+# run:setup — 冪等 (idempotent) 的前置作業，不啟動任何服務。
+# 啟動是 `npm run dev`，建置是 `npm run build`。
 set -euo pipefail
 cd "$(dirname "$0")/.."
 
-CONFIG_DIR="$HOME/.config/gameboy-rpg"
-mkdir -p "$CONFIG_DIR/data" "$CONFIG_DIR/logs"
+CONFIG_DIR="${XDG_CONFIG_HOME:-$HOME/.config}/gameboy-rpg"
+mkdir -p "$CONFIG_DIR/data" "$CONFIG_DIR/logs" tmp
 
 # 首次執行時放一份設定範例 (不覆蓋既有設定)
 if [ ! -f "$CONFIG_DIR/gameboy-rpg.yaml" ] && [ -f config/example/gameboy-rpg.yaml ]; then
@@ -12,5 +13,6 @@ if [ ! -f "$CONFIG_DIR/gameboy-rpg.yaml" ] && [ -f config/example/gameboy-rpg.ya
   echo "seeded $CONFIG_DIR/gameboy-rpg.yaml"
 fi
 
-go build -o "$CONFIG_DIR/gameboy-rpg" ./cmd/gameboy-rpg
-exec "$CONFIG_DIR/gameboy-rpg" "$@"
+ln -sfn "$CONFIG_DIR" tmp/config
+
+echo "setup 完成；啟動用 npm run dev"

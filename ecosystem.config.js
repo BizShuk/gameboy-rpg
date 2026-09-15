@@ -4,7 +4,7 @@ module.exports = {
   apps: [
     {
       name: "gameboy-rpg",
-      script: "/Users/shuk/projects/game/gameboy-rpg/scripts/run.sh",
+      script: "/Users/shuk/projects/game/gameboy-rpg/scripts/serve.sh",
       args: [],
       cwd: "/Users/shuk/projects/game/gameboy-rpg",
       env: {
