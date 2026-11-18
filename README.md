@@ -17,7 +17,7 @@ open http://localhost:8470    # 多開分頁或區網其他裝置連入即為多
 ```
 
 設定優先序：`-addr`/`-save` flag > `APP_ADDR`/`APP_SAVE` 環境變數 >
-`~/.config/gameboy-rpg/gameboy-rpg.yaml` (範例見 `config/example/`) > 內建預設。
+`~/.config/gameboy-rpg/settings.json` (範例見 `config/example/settings.example.json`) > 內建預設。
 常駐執行：`pm2 apply && pm2 start gameboy-rpg`。
 
 分享連結可帶名字直接入場：`http://<host>:8470/?name=Ash`。

@@ -8,9 +8,9 @@ CONFIG_DIR="${XDG_CONFIG_HOME:-$HOME/.config}/gameboy-rpg"
 mkdir -p "$CONFIG_DIR/data" "$CONFIG_DIR/logs" tmp
 
 # 首次執行時放一份設定範例 (不覆蓋既有設定)
-if [ ! -f "$CONFIG_DIR/gameboy-rpg.yaml" ] && [ -f config/example/gameboy-rpg.yaml ]; then
-  cp config/example/gameboy-rpg.yaml "$CONFIG_DIR/gameboy-rpg.yaml"
-  echo "seeded $CONFIG_DIR/gameboy-rpg.yaml"
+if [ ! -f "$CONFIG_DIR/settings.json" ] && [ -f config/example/settings.example.json ]; then
+  cp config/example/settings.example.json "$CONFIG_DIR/settings.json"
+  echo "seeded $CONFIG_DIR/settings.json"
 fi
 
 ln -sfn "$CONFIG_DIR" tmp/config

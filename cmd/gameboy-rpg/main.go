@@ -19,7 +19,7 @@ import (
 const appName = "gameboy-rpg"
 
 func main() {
-	// 設定優先序: flag > 環境變數 (APP_ADDR/APP_SAVE) > ~/.config/gameboy-rpg/*.yaml > 預設
+	// 設定優先序: flag > 環境變數 (APP_ADDR/APP_SAVE) > ~/.config/gameboy-rpg/settings.json > 預設
 	config.Default(config.WithAppName(appName))
 	viper.SetDefault("addr", ":8470")
 	viper.SetDefault("save", filepath.Join(config.GetAppConfigDir(), "data", "players.json"))
