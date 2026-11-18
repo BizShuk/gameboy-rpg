@@ -10,7 +10,6 @@ gameboy-rpg/
 ├── cmd/gameboy-rpg/main.go  # 進入點：gosdk config → 組裝 store→World→Hub→HTTP
 ├── run.sh                   # run:setup — 建 metadata 目錄與範例設定, 不啟動
 ├── serve.sh                 # pm2 task 進入點: build + 前景執行
-├── ecosystem.config.js      # pm2 常駐設定 (Go 版 pm2, 路徑字面值)
 ├── config/example/          # 設定範例 (複製到 ~/.config/gameboy-rpg/)
 ├── game/                    # 遊戲領域 (無網路依賴, 可獨立測試)
 │   ├── map.go               # 地圖邏輯: 碰撞、safe zone、TilesOf (資料見 map_gen.go)
