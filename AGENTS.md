@@ -8,8 +8,6 @@ Pokemon 風格多人連線動作 RPG demo。業務定義與玩法見 `README.md`
 gameboy-rpg/
 ├── art/rgb/                # Game Boy visual source、prompt provenance 與 strict-QC outputs
 ├── cmd/gameboy-rpg/main.go  # 進入點：gosdk config → 組裝 store→World→Hub→HTTP
-├── run.sh                   # run:setup — 建 metadata 目錄與範例設定, 不啟動
-├── serve.sh                 # pm2 task 進入點: build + 前景執行
 ├── config/example/          # 設定範例 (複製到 ~/.config/gameboy-rpg/)
 ├── game/                    # 遊戲領域 (無網路依賴, 可獨立測試)
 │   ├── map.go               # 地圖邏輯: 碰撞、safe zone、TilesOf (資料見 map_gen.go)
@@ -34,6 +32,8 @@ gameboy-rpg/
 │   ├── http.go              # 路由：靜態檔 + /ws upgrade
 │   └── integration_test.go  # httptest + ws client 端到端測試
 ├── scripts/
+│   ├── run.sh               # run:setup — 建 metadata 目錄與範例設定, 不啟動
+│   ├── serve.sh             # run:serve — build + 前景執行
 │   └── build_rgb_assets.py  # 重建 canonical four-shade runtime asset bundle
 ├── web/
 │   ├── embed.go             # go:embed 靜態資源
@@ -49,8 +49,8 @@ gameboy-rpg/
 ## 關鍵決策 (Key Decisions)
 
 - `決策 1 — server-authoritative 20Hz tick`：client 只上報輸入狀態與攻擊
-  edge-trigger；World 每 50ms 模擬並廣播全量 JSON 快照，client 端指數插值。
-  demo 規模 (數十實體) 下全量快照最簡單且夠用，不做 delta/binary。
+  edge-trigger；World 每 50ms 模擬並廣播 JSON 快照，client 端指數插值。
+  快照差分見決策 13；不使用 binary 格式。
 - `決策 2 — World 單 goroutine 所有權`：`Hub.Run` 的 select 迴圈同時處理
   register/unregister/inbox/tick，World 完全無鎖。慢客戶端丟幀 (send chan
   滿了 skip)，不阻塞主迴圈。
@@ -60,7 +60,7 @@ gameboy-rpg/
   `map.go` 檔頭註解 (廣場/水井/路燈/橋/農田等裝飾各有專屬字元)。
 - `決策 16 — 單一 Game Boy visual client (2026-08-12)`：產品只有一個 playable
   client；terrain、角色與所有 gameplay objects 共用同一個 four-shade visual
-  language。第二套 renderer 與替代 asset path 已移除，避免同一世界出現互相衝突的
+  language。不得加入第二套 renderer 或替代 asset path，避免同一世界出現互相衝突的
   presentation semantics。
 - `決策 15 — 地圖資料由 map_generator 生成 (2026-08-04)`：`game/map_gen.go` 是
   `../map_generator` 的 `/api/generate/game1?format=gofile` 產物 (seed `g1-std`,
@@ -82,13 +82,13 @@ gameboy-rpg/
   fallback。
 - `決策 5 — 設定走 gosdk config.Default`：`cmd` 啟動時
   `config.Default(config.WithAppName("gameboy-rpg"))`，優先序
-  `flag > APP_* 環境變數 > ~/.config/gameboy-rpg/*.yaml > viper 內建預設`；
-  舊的 `PORT` env 仍相容。存檔預設落在 `config.GetAppConfigDir()/data/`。
+  `flag > APP_* 環境變數 > ~/.config/gameboy-rpg/settings.json > viper 內建預設`；
+  `PORT` env 的優先序在 `-addr` 之後、`APP_ADDR` 之前。存檔預設落在 `config.GetAppConfigDir()/data/`。
 - `決策 10 — 進度持久化以名稱為 key，World 不碰檔案`：`game.Store` 是介面
   (`Load`/`Save`)，`game/` 只認 `Progress` 值物件；檔案實作在 `store/`，
   由 `cmd` 注入。存 quest/裝備/金幣/背包，`不存座標` (重連一律回城)。
   斷線時存 + 每 30s 自動存 (被 kill 也保住)。預設路徑
-  `~/.config/gameboy-rpg/data/players.json`，`-save ""` 可關閉。
+  `~/.config/gameboy-rpg/data/players.json`，`-save "-"` 可關閉。
 - `決策 12 — 多層地圖以 row 分段, 傳送門串接`：同一張 ASCII 地圖縱向分三段
   (地上 0-63 / 地下層 64-87 / 月之裏側 88-119)，界線常數在 `map.go`
   (`dungeonTopRow`/`voidTopRow`)。層間移動一律走 `Portals` 表 (踩到即傳送,
