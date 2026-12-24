@@ -7,8 +7,9 @@
     "art:build": "python3 scripts/build_rgb_assets.py",
     "dev": "go run ./cmd/gameboy-rpg",
     "test": "go test ./...",
-    "build": "go build -o bin/gameboy-rpg ./cmd/gameboy-rpg",
-    "clean": "rm -rf bin",
+    "build": "go build -o /dev/null ./...",
+    "install": "go install ./cmd/gameboy-rpg",
+    "clean": "go clean",
     "run:setup": "./scripts/run.sh",
     "run:serve": "./scripts/serve.sh"
   }
