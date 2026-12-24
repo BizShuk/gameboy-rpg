@@ -82,8 +82,8 @@ gameboy-rpg/
   fallback。
 - `決策 5 — 設定走 gosdk config.Default`：`cmd` 啟動時
   `config.Default(config.WithAppName("gameboy-rpg"))`，優先序
-  `flag > APP_* 環境變數 > ~/.config/gameboy-rpg/settings.json > viper 內建預設`；
-  `PORT` env 的優先序在 `-addr` 之後、`APP_ADDR` 之前。存檔預設落在 `config.GetAppConfigDir()/data/`。
+  `flag > ~/.config/gameboy-rpg/settings.json > 環境變數 (ADDR / SAVE) > viper 內建預設`；
+  `PORT` env 的優先序在 `-addr` 之後、設定檔之前。存檔預設落在 `config.GetAppConfigDir()/data/`。
 - `決策 10 — 進度持久化以名稱為 key，World 不碰檔案`：`game.Store` 是介面
   (`Load`/`Save`)，`game/` 只認 `Progress` 值物件；檔案實作在 `store/`，
   由 `cmd` 注入。存 quest/裝備/金幣/背包，`不存座標` (重連一律回城)。

@@ -12,14 +12,14 @@ import (
 	"github.com/bizshuk/gameboy-rpg/server"
 	"github.com/bizshuk/gameboy-rpg/store"
 	"github.com/bizshuk/gameboy-rpg/web"
-	"github.com/bizshuk/gosdk/config"
+	"github.com/bizshuk/gosdk/v2/config"
 	"github.com/spf13/viper"
 )
 
 const appName = "gameboy-rpg"
 
 func main() {
-	// 設定優先序: flag > 環境變數 (APP_ADDR/APP_SAVE) > ~/.config/gameboy-rpg/settings.json > 預設
+	// 設定優先序: flag > PORT (只影響 addr) > ~/.config/gameboy-rpg/settings.json > 環境變數 (ADDR/SAVE) > 預設
 	config.Default(config.WithAppName(appName))
 	viper.SetDefault("addr", ":8470")
 	viper.SetDefault("save", filepath.Join(config.GetAppConfigDir(), "data", "players.json"))
